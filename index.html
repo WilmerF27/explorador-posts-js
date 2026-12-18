@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de Publicaciones</title>
+    <!-- Importación de Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Encabezado -->
+        <header class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Explorador de <span class="text-emerald-400">Publicaciones</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base">
+                Busca, filtra por autor y consulta publicaciones en tiempo real.
+            </p>
+        </header>
+
+        <!-- Barra de controles: Búsqueda, Filtro por autor y Recargar -->
+        <section aria-label="Controles de filtrado" class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4 sm:p-5 mb-6 shadow-lg shadow-black/20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+
+                <!-- Input de búsqueda por título y contenido -->
+                <div class="md:col-span-6">
+                    <label for="search-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                        Buscar por título o contenido
+                    </label>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Ej: sunt, quiet, earum..."
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Select para filtrar por autor (userId del 1 al 10) -->
+                <div class="md:col-span-4">
+                    <label for="author-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                        Filtrar por autor
+                    </label>
+                    <select
+                        id="author-select"
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors cursor-pointer"
+                    >
+                        <option value="todos">Todos los autores</option>
+                        <option value="1">Autor 1 (userId: 1)</option>
+                        <option value="2">Autor 2 (userId: 2)</option>
+                        <option value="3">Autor 3 (userId: 3)</option>
+                        <option value="4">Autor 4 (userId: 4)</option>
+                        <option value="5">Autor 5 (userId: 5)</option>
+                        <option value="6">Autor 6 (userId: 6)</option>
+                        <option value="7">Autor 7 (userId: 7)</option>
+                        <option value="8">Autor 8 (userId: 8)</option>
+                        <option value="9">Autor 9 (userId: 9)</option>
+                        <option value="10">Autor 10 (userId: 10)</option>
+                    </select>
+                </div>
+
+                <!-- Botón de recargar datos -->
+                <div class="md:col-span-2">
+                    <button
+                        type="button"
+                        id="reload-btn"
+                        class="w-full px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Recargar</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contenedor de estado (mensajes de carga, conteo o error) -->
+        <div
+            id="status-container"
+            role="status"
+            aria-live="polite"
+            class="mb-6 px-4 py-3 rounded-lg bg-slate-800/40 border border-slate-800 text-sm text-slate-300"
+        >
+            Listo para cargar publicaciones...
+        </div>
+
+        <!-- Div contenedor para las tarjetas -->
+        <main
+            id="posts-container"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+            <!-- Aquí se insertarán dinámicamente las tarjetas desde JavaScript -->
+        </main>
+
+    </div>
+
+    <!-- Script de la aplicación -->
+    <script src="app.js"></script>
+</body>
+</html>
